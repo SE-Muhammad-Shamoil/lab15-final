@@ -29,13 +29,15 @@ public class InventoryPage {
     }
 
     public void addToCart(String productId) {
-        wait.until(ExpectedConditions.elementToBeClickable(
-            By.id("add-to-cart-" + productId))).click();
+        wait.until(ExpectedConditions.elementToBeClickable(By.id("add-to-cart-" + productId)));
+        Clicks.clickUntil(driver, By.id("add-to-cart-" + productId),
+            ExpectedConditions.presenceOfElementLocated(By.id("remove-" + productId)));
     }
 
     public void removeFromCart(String productId) {
-        wait.until(ExpectedConditions.elementToBeClickable(
-            By.id("remove-" + productId))).click();
+        wait.until(ExpectedConditions.elementToBeClickable(By.id("remove-" + productId)));
+        Clicks.clickUntil(driver, By.id("remove-" + productId),
+            ExpectedConditions.presenceOfElementLocated(By.id("add-to-cart-" + productId)));
     }
 
     public String getCartCount() {
@@ -47,7 +49,7 @@ public class InventoryPage {
     }
 
     public void openCart() {
-        driver.findElement(cartLink).click();
+        Clicks.clickUntil(driver, cartLink, ExpectedConditions.urlContains("cart.html"));
     }
 
     // Selects a sort option by its value, for example "lohi" (price low to high).

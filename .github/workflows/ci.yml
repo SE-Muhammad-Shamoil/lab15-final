@@ -28,4 +28,6 @@ jobs:
         if: always()     # keep the report even when tests fail
         with:
           name: surefire-reports
-          path: target/surefire-reports
+          path: |
+            target/surefire-reports
+            target/screenshots

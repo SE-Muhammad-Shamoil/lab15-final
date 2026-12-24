@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import pages.Clicks;
 import pages.InventoryPage;
 import pages.LoginPage;
 import java.time.Duration;
@@ -21,17 +20,12 @@ public class CheckoutTest extends BaseTest {
         inventory.addToCart("sauce-labs-backpack");
         inventory.openCart();
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        wait.until(ExpectedConditions.elementToBeClickable(By.id("checkout")));
-        Clicks.clickUntil(driver, By.id("checkout"),
-            ExpectedConditions.visibilityOfElementLocated(By.id("first-name")));
+        wait.until(ExpectedConditions.elementToBeClickable(By.id("checkout"))).click();
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("first-name"))).sendKeys("Test");
         driver.findElement(By.id("last-name")).sendKeys("Student");
         driver.findElement(By.id("postal-code")).sendKeys("44000");
-        Clicks.clickUntil(driver, By.id("continue"),
-            ExpectedConditions.visibilityOfElementLocated(By.id("finish")));
-        wait.until(ExpectedConditions.elementToBeClickable(By.id("finish")));
-        Clicks.clickUntil(driver, By.id("finish"),
-            ExpectedConditions.visibilityOfElementLocated(By.className("complete-header")));
+        driver.findElement(By.id("continue")).click();
+        wait.until(ExpectedConditions.elementToBeClickable(By.id("finish"))).click();
         String confirmation = wait.until(ExpectedConditions
             .visibilityOfElementLocated(By.className("complete-header"))).getText();
         assertEquals("Thank you for your order!", confirmation);

@@ -17,7 +17,7 @@ public class LoginTest extends BaseTest {
     void validLoginOpensProducts() {
         new LoginPage(driver).loginAs(System.getProperty("app.user", "standard_user"), "secret_sauce");
         InventoryPage inventory = new InventoryPage(driver);
-        assertEquals("Product List", inventory.getTitle());
+        assertEquals("Products", inventory.getTitle());
     }
 
     @ParameterizedTest(name = "TC-02 wrong password: {0} / {1}")

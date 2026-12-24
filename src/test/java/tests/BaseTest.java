@@ -40,6 +40,9 @@ public abstract class BaseTest {
         Map<String, Object> prefs = new HashMap<>();
         prefs.put("credentials_enable_service", false);
         prefs.put("profile.password_manager_enabled", false);
+        // Google Chrome warns that "secret_sauce" was found in a data breach; the
+        // hidden warning takes the clicks on CI, so leak detection is turned off.
+        prefs.put("profile.password_manager_leak_detection", false);
         options.setExperimentalOption("prefs", prefs);
         driver = new ChromeDriver(options);
         driver.get(BASE_URL);
